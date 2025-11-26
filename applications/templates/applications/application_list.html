@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Applications</h2>
+<a href="{% url 'applications:new' %}">+ New Application</a>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Status</th>
+    <th>Created</th>
+    <th>Action</th>
+  </tr>
+  {% for app in applications %}
+  <tr>
+    <td>{{ app.full_name }}</td>
+    <td>{{ app.get_status_display }}</td>
+    <td>{{ app.created_at|date:"Y-m-d H:i" }}</td>
+    <td><a href="{% url 'applications:detail' app.id %}">View</a></td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">No applications yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

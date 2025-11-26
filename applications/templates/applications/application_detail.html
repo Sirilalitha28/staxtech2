@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Application Detail</h2>
+<p><strong>Name:</strong> {{ application.full_name }}</p>
+<p><strong>Email:</strong> {{ application.email }}</p>
+<p><strong>Phone:</strong> {{ application.phone }}</p>
+<p><strong>Project Idea:</strong><br>{{ application.project_idea|linebreaks }}</p>
+<p><strong>Status:</strong> {{ application.get_status_display }}</p>
+
+{% if application.resume %}
+<p><strong>Resume:</strong> <a href="{{ application.resume.url }}" download>Download</a></p>
+{% endif %}
+
+<p>
+  <a href="{% url 'certificates:download' application.id %}">Download Certificate (Demo)</a>
+</p>
+{% endblock %}

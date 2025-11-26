@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ request.user.username }} 🎉</p>
+<p>
+  <a href="{% url 'applications:new' %}">Apply for Internship</a> |
+  <a href="{% url 'applications:list' %}">My Applications</a>
+</p>
+{% endblock %}

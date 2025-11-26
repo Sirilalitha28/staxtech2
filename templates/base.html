@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Internship Management System</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <h2 class="logo">Internship Portal</h2>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'tutorials' %}">Tutorials</a>
+      <a href="{% url 'applications:list' %}">Applications</a>
+      <a href="{% url 'contact' %}">Contact</a>
+
+      <a href="#">Projects</a>
+      <a href="#">Contact</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
+        <a href="{% url 'accounts:logout' %}">Logout</a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Login</a>
+        <a href="{% url 'accounts:register' %}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <!-- Messages -->
+  {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <p class="{{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main page content -->
+  <main class="content-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© {{ now|date:"Y" }} Internship Management System. All Rights Reserved.</p>
+    <a href="#">Privacy Policy</a> |
+    <a href="#">Terms</a> |
+    <a href="#">Support</a>
+  </footer>
+
+</body>
+</html>

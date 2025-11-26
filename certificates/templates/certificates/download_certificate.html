@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mx-auto py-12 text-center">
+
+  <div class="bg-white shadow-lg rounded-lg p-8 max-w-3xl mx-auto border border-gray-200">
+
+    <h2 class="text-3xl font-bold text-blue-700 mb-4">🎉 Certificate Generated</h2>
+    <p class="text-gray-700 mb-6">
+      Your internship completion certificate is ready.  
+      You can download it below.
+    </p>
+
+    <!-- Certificate Info -->
+    <div class="text-left bg-gray-50 p-5 rounded shadow mb-6">
+      <p><strong>Certificate ID:</strong> {{ certificate.certificate_id }}</p>
+      <p><strong>Student Name:</strong> {{ certificate.student.get_full_name }}</p>
+      <p><strong>Internship Title:</strong> {{ certificate.internship_title }}</p>
+      <p><strong>Duration:</strong> {{ certificate.duration }}</p>
+      <p><strong>Mentor:</strong> {{ certificate.mentor_name }}</p>
+      <p><strong>Issued on:</strong> {{ certificate.issue_date }}</p>
+    </div>
+
+    <!-- Download Button -->
+    {% if certificate.certificate_file %}
+      <a href="{{ certificate.certificate_file.url }}" 
+         class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded shadow-md">
+         ⬇️ Download Certificate (PDF)
+      </a>
+    {% else %}
+      <p class="text-red-600">⚠ Certificate file is not available.</p>
+    {% endif %}
+
+    <!-- Verified Badge -->
+    {% if certificate.is_verified %}
+      <p class="mt-4 text-green-600 font-bold">✔ Verified Certificate</p>
+    {% else %}
+      <p class="mt-4 text-yellow-600 font-bold">🕘 Awaiting Verification</p>
+    {% endif %}
+
+    <div class="mt-8">
+      <a href="{% url 'dashboard' %}" class="text-blue-600 underline">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

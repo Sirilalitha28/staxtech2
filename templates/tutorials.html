@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="tutorial-page">
+
+  <!-- Title -->
+  <h2 class="page-title">📘 Tutorials</h2>
+
+  <!-- Search bar -->
+  <div class="search-container">
+    <input type="text" class="search-input" placeholder="Search tutorials...">
+  </div>
+
+  <!-- Static Sample Tutorials -->
+  <h3 class="section-title">Featured Tutorials</h3>
+  <div class="tutorial-grid">
+    <div class="tutorial-card">
+      <h3>Python for Beginners</h3>
+      <p>Learn the basics of Python with practical examples.</p>
+      <a href="#" class="btn">Start Learning →</a>
+    </div>
+
+    <div class="tutorial-card">
+      <h3>Django Web Development</h3>
+      <p>Build full-featured web applications using Django.</p>
+      <a href="#" class="btn">View Tutorial →</a>
+    </div>
+
+    <div class="tutorial-card">
+      <h3>HTML, CSS & Bootstrap</h3>
+      <p>Create beautiful and responsive websites with ease.</p>
+      <a href="#" class="btn">Start Designing →</a>
+    </div>
+  </div>
+
+  <!-- Dynamic Tutorials (from Database) -->
+  {% if tutorials %}
+  <h3 class="section-title">Latest Tutorials</h3>
+  <div class="tutorial-grid">
+    {% for tutorial in tutorials %}
+    <div class="tutorial-card">
+      <h3>{{ tutorial.title }}</h3>
+      <p class="category">Category: {{ tutorial.category }}</p>
+      <p>{{ tutorial.description|truncatechars:100 }}</p>
+      <a href="{% url 'tutorial_detail' tutorial.id %}" class="btn">View Details →</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="no-data">🚫 No tutorials available.</p>
+  {% endif %}
+
+</div>
+{% endblock %}
